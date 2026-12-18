@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Market Abuse, Replayed | Rahul Das</title>
-<meta name="description" content="Twenty-five capital markets surveillance patterns, each replayed step by step: spoofing, layering, wash trading, marking the close, insider trading, front running and more, with the rules, red flags, safeguards and how to build them.">
+<meta name="description" content="Thirty-four capital markets surveillance patterns, each replayed step by step: spoofing, layering, wash trading, marking the close, insider trading, tipping, shadow trading, 10b5-1 plan abuse, front running and more, with the rules, red flags, safeguards and how to build them.">
 <link rel="canonical" href="https://rahul-das-456.github.io/surveillance-patterns.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -206,6 +206,7 @@
   <a class="bar__mark" href="./index.html">Rahul Das</a>
   <nav class="bar__links" aria-label="Tools">
     <a href="./surveillance-patterns.html" aria-current="page">Patterns</a>
+    <a href="./equity-mnpi-surveillance.html">MNPI</a>
     <a href="./das.html">DAS</a>
     <a href="./options-visualizer.html">Options</a>
     <a href="./trade-surveillance-career-guide.html">Career guide</a>
@@ -218,9 +219,9 @@
   <div class="exhibit__room"><img src="assets/randolph-street-east-from-lasalle-street-chicago.jpg" alt="" fetchpriority="high"></div>
   <div class="exhibit__card">
     <h1 id="page-title" class="exhibit__title">Market abuse, replayed</h1>
-    <p class="exhibit__sub">Twenty-five ways markets get abused, each played out step by step the way an alert sees it, with the safeguards that stop it and how I would build them.</p>
+    <p class="exhibit__sub">Thirty-four ways markets get abused, each played out step by step the way an alert sees it, with the safeguards that stop it and how I would build them.</p>
     <dl class="exhibit__fields">
-      <dt>Re</dt><dd>Order book, trade-based, price, information and customer patterns</dd>
+      <dt>Re</dt><dd>Order book, trade-based, price, MNPI and customer patterns, with a deep set for equities</dd>
       <dt>From</dt><dd>Rahul Das, Control Center Surveillance Analyst</dd>
       <dt>Note</dt><dd>Every case is illustrative. Accounts and numbers are made up.</dd>
     </dl>
@@ -323,7 +324,7 @@
 <div class="page-body pindex">
   <div class="pindex__head">
     <div>
-      <h2 id="index-h">All 25 patterns</h2>
+      <h2 id="index-h">All 34 patterns</h2>
       <p>The whole set on one sheet. Open any row to replay it.</p>
     </div>
     <img src="assets/thomas-edison-stock-ticker-nmah-jn2014-3625.jpg" width="1200" height="1484" alt="Thomas Edison's Universal stock printer under a glass dome" loading="lazy">
@@ -343,6 +344,7 @@
       <tr><td><a href="#money-passing" data-open="money-passing">Money passing</a></td><td>Trades at off-market prices that move money from one account to another, often a client to an insider.</td><td>CEA §4c(a); CME Rules 534 and 539; NFA Compliance Rule 2-4</td></tr>
       <tr class="fam"><td colspan="3">Price and benchmarks</td></tr>
       <tr><td><a href="#marking-close" data-open="marking-close">Marking the close</a></td><td>Buying or selling at the end of the day to set a closing price that values a bigger position.</td><td>SEA §9(a)(2); SEA §10(b) and Rule 10b-5; FINRA Rule 2020</td></tr>
+      <tr><td><a href="#auction-imbalance" data-open="auction-imbalance">Closing auction imbalance games</a></td><td>Entering and pulling large auction orders to push the published imbalance and the indicative close.</td><td>SEA §9(a)(2); SEA §10(b) and Rule 10b-5; FINRA Rule 2020</td></tr>
       <tr><td><a href="#pump-dump" data-open="pump-dump">Pump and dump</a></td><td>Buying cheap shares, hyping the stock with false news, then selling to the buyers the hype brought in.</td><td>SEA §9(a)(2); SEA §10(b) and Rule 10b-5; Securities Act §17(a)</td></tr>
       <tr><td><a href="#short-distort" data-open="short-distort">Short and distort</a></td><td>Shorting a stock, then spreading false bad news to push it down and cover at a profit.</td><td>SEA §10(b) and Rule 10b-5; SEA §9(a)(2); FINRA Rule 2020</td></tr>
       <tr><td><a href="#squeeze" data-open="squeeze">Corner and squeeze</a></td><td>Holding most of the longs and most of the deliverable supply, so shorts must buy back at a forced price.</td><td>CEA §6(c) and §9(a)(2); CFTC Rules 180.1 and 180.2; CME Rules 560 and 562</td></tr>
@@ -354,6 +356,12 @@
       <tr><td><a href="#front-running" data-open="front-running">Front running</a></td><td>Trading ahead of a customer's large order the firm knows about, to profit from its price impact.</td><td>FINRA Rule 5270; FINRA Rule 2010; CME Rule 530</td></tr>
       <tr><td><a href="#trading-ahead" data-open="trading-ahead">Trading ahead of customer orders</a></td><td>The firm fills its own order at a price that should have filled a customer limit order it was holding.</td><td>FINRA Rule 5320; CME Rule 530</td></tr>
       <tr><td><a href="#block-leak" data-open="block-leak">Block trade information misuse</a></td><td>Using news of a pending block trade to trade ahead of it, or passing it to someone who does.</td><td>CME Rule 526; CFTC Rule 180.1; FINRA Rule 5270</td></tr>
+      <tr><td><a href="#tipping" data-open="tipping">Tipping chain</a></td><td>An insider passes material non-public information to a friend, who trades and passes it on again.</td><td>SEA §10(b) and Rule 10b-5; Rule 10b5-2; Dirks v. SEC; Salman v. United States</td></tr>
+      <tr><td><a href="#shadow-trading" data-open="shadow-trading">Shadow trading</a></td><td>Using inside news about your own company to trade a competitor or peer whose price will move with it.</td><td>SEA §10(b) and Rule 10b-5; SEC v. Panuwat</td></tr>
+      <tr><td><a href="#plan-abuse" data-open="plan-abuse">Rule 10b5-1 plan abuse</a></td><td>An executive sets up a pre-planned sale while already holding bad news, then hides behind the plan.</td><td>SEA Rule 10b5-1(c); SEA §16(a); Reg S-K Item 408</td></tr>
+      <tr><td><a href="#research-ahead" data-open="research-ahead">Trading ahead of research</a></td><td>Trading before the firm publishes a research rating change that will move the stock.</td><td>FINRA Rules 5280 and 2241; SEA §15(g)</td></tr>
+      <tr><td><a href="#wall-cross" data-open="wall-cross">Wall-crossing leak</a></td><td>An investor brought over the wall for a confidential offering trades before it launches.</td><td>SEA §10(b) and Rule 10b-5; Reg M Rule 105; Reg FD</td></tr>
+      <tr><td><a href="#tender-offer" data-open="tender-offer">Tender offer trading</a></td><td>Trading on non-public news of a coming tender offer, from anyone who got it from the bidder or target.</td><td>SEA Rule 14e-3; SEA §14(e)</td></tr>
       <tr class="fam"><td colspan="3">Customer and firm</td></tr>
       <tr><td><a href="#cherry-picking" data-open="cherry-picking">Cherry-picking</a></td><td>An adviser waits to see how trades do, then gives the winners to itself and the losers to clients.</td><td>Advisers Act §206; Advisers Act Rule 206(4)-7; SEA §10(b)</td></tr>
       <tr><td><a href="#churning" data-open="churning">Churning</a></td><td>A broker trades a customer's account too often, mainly to earn commissions.</td><td>FINRA Rule 2111; Reg BI, SEA Rule 15l-1; SEA §10(b) and Rule 10b-5</td></tr>
@@ -361,6 +369,8 @@
       <tr><td><a href="#best-ex" data-open="best-ex">Best execution failure</a></td><td>Routing customer orders where the firm benefits instead of where the customer gets the best price.</td><td>FINRA Rule 5310; Reg NMS Rules 605 and 606; Reg NMS Rule 611</td></tr>
       <tr><td><a href="#reg-sho" data-open="reg-sho">Naked short selling</a></td><td>Selling short without a locate, then failing to deliver and not closing out the fail on time.</td><td>Reg SHO Rule 203(b); Reg SHO Rule 204; SEA Rule 10b-21</td></tr>
       <tr><td><a href="#free-riding" data-open="free-riding">Free-riding</a></td><td>Buying in a cash account and paying for it with the proceeds of selling the same stock.</td><td>Reg T, 12 CFR 220.8(c); FINRA Rule 4210</td></tr>
+      <tr><td><a href="#ipo-allocation" data-open="ipo-allocation">IPO allocation abuse</a></td><td>Giving hot IPO shares to executives for their banking business, or for promises to buy more after the deal.</td><td>FINRA Rules 5130 and 5131; Reg M Rule 101</td></tr>
+      <tr><td><a href="#buyback-abuse" data-open="buyback-abuse">Buyback outside the safe harbor</a></td><td>An issuer's buyback desk pushes its own stock up at key moments, outside the Rule 10b-18 conditions.</td><td>SEA Rule 10b-18; SEA §9(a)(2); Reg M Rule 102</td></tr>
     </tbody>
   </table>
 </div>

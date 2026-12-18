@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equity and MNPI Surveillance | Rahul Das</title>
+<meta name="description" content="How a firm keeps material non-public information away from trading, and how surveillance catches it when it leaks: control room lists, information barriers, pre-clearance, fourteen equity alert models with starting thresholds, the rules from Rule 10b-5 to Rule 10b5-1, and the cases behind them.">
+<link rel="canonical" href="https://rahul-das-456.github.io/equity-mnpi-surveillance.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2008615M0E"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2008615M0E');</script>
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/site.js" defer></script>
+<style>
+.exhibit__title { max-width: 16ch; }
+.desk { width: min(var(--sheet), 100% - 2 * var(--m)); margin: clamp(72px, 9vw, 140px) auto 0; color: var(--ink-hi); }
+.desk h2, .page-body h2 { font-size: var(--step-head); letter-spacing: -0.04em !important; line-height: 0.95; margin: 0; }
+.desk p { color: var(--ink-hi); max-width: none; text-wrap: pretty; }
+.page-body p { max-width: none; text-wrap: pretty; }
+.m-head { display: grid; grid-template-columns: 5fr 7fr; gap: 20px clamp(24px, 4vw, 64px); align-items: end; margin-bottom: clamp(28px, 3.4vw, 48px); }
+.m-head p { margin: 0; font-size: var(--step-lead); line-height: 1.3; }
+
+/* where MNPI lives */
+.lives { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 72px); align-items: start; }
+.lives figure { margin: 0; position: sticky; top: 96px; }
+.lives img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; background: var(--paper); }
+.lives figcaption { margin-top: 14px; font-size: var(--step-body); color: var(--ink-hi); text-wrap: pretty; }
+.lives figcaption b { color: var(--accent); font-weight: 600; }
+.seats { display: grid; gap: clamp(28px, 3vw, 40px); margin: 0; padding: 0; list-style: none; }
+.seats li { display: grid; grid-template-columns: 1fr 1fr; gap: 6px clamp(16px, 2.4vw, 36px); }
+.seats h3 { grid-column: 1 / -1; font-size: var(--step-head); letter-spacing: -0.04em !important; line-height: 0.95; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 4px; color: var(--ink-hi); }
+.seats p { margin: 0; font-size: var(--step-body); }
+.seats p b { display: block; color: var(--accent); font-weight: 600; font-size: var(--step-small); margin-bottom: 2px; }
+
+/* paper tables */
+.mtab { width: 100%; }
+.mtab th { text-align: left; padding: 0 16px 10px 0; color: var(--paper-ink) !important; border-bottom: 3px solid var(--paper-ink) !important; vertical-align: bottom; }
+.mtab td { padding: 14px 16px 14px 0; color: var(--paper-ink) !important; vertical-align: top; font-size: var(--step-body); border-bottom: 1px solid var(--paper-3) !important; text-wrap: pretty; }
+.mtab td:first-child { font-weight: 600; }
+.mtab--lists td:first-child { width: 17%; color: var(--accent-deep) !important; font-size: var(--step-lead); line-height: 1.15; }
+.mtab--models { font-size: var(--step-small); }
+.mtab--models td { font-size: var(--step-small); }
+.mtab--models td:first-child { width: 15%; font-size: var(--step-body); }
+.mtab--models td:nth-child(4) { width: 20%; color: var(--accent-deep) !important; font-weight: 500; }
+.mtab .fam td { font-size: var(--step-lead); font-weight: 600; color: var(--accent-deep) !important; padding-top: 28px; border-bottom: 3px solid var(--paper-ink) !important; }
+.m-note { margin: 20px 0 0; color: var(--paper-muted) !important; font-size: var(--step-small); }
+
+/* pre-clearance desk */
+.clear { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(24px, 4vw, 72px); align-items: start; }
+.clear__q { display: grid; gap: 22px; }
+.clear fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.clear legend { padding: 0; margin: 0 0 10px; font-weight: 600; font-size: var(--step-body); color: var(--ink-hi); }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.opts button {
+  min-height: 48px; padding: 0 18px; border: 0; background: var(--surface); color: var(--ink-hi);
+  font: 500 var(--step-body)/1.1 var(--font); cursor: pointer; text-align: left;
+  transition: background-color var(--t-hover) var(--ease-out), color var(--t-hover) var(--ease-out), transform var(--t-press) var(--ease-out);
+}
+.opts button:hover { background: var(--surface-2); }
+.opts button:active { transform: scale(0.97); }
+.opts button[aria-pressed="true"] { background: var(--paper); color: var(--paper-ink); }
+.opts button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.verdict { position: sticky; top: 96px; padding: clamp(22px, 2.6vw, 36px); background: var(--paper); color: var(--paper-ink); display: grid; gap: 12px; }
+.verdict[data-v="no"] { background: var(--accent); color: var(--accent-ink, #121a30); }
+.verdict[data-v="ask"] { background: var(--blue); color: var(--paper-ink); }
+.verdict[data-v="ok"] { background: var(--bid); color: var(--paper-ink); }
+.verdict h3 { margin: 0; font-size: var(--step-head); letter-spacing: -0.04em !important; line-height: 0.95; color: inherit; }
+.verdict p { margin: 0; color: inherit !important; font-size: var(--step-body); }
+.verdict .verdict__rule { font-weight: 600; font-size: var(--step-small); }
+.verdict.is-new { animation: v-in 420ms var(--ease-expo) both; }
+@keyframes v-in { from { opacity: 0.4; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.order { margin: clamp(32px, 4vw, 56px) 0 0; padding: clamp(20px, 2.6vw, 32px) clamp(20px, 2.6vw, 32px) clamp(20px, 2.6vw, 32px) calc(clamp(20px, 2.6vw, 32px) + 1.2em); background: var(--surface); display: grid; grid-template-columns: 1fr 1fr; gap: 10px clamp(24px, 4vw, 56px); }
+.order li { color: var(--ink-hi); padding-left: 4px; }
+.order li::marker { color: var(--accent); font-weight: 600; }
+.order b { font-weight: 600; }
+
+/* working the alert */
+.work { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 72px); align-items: start; }
+.work ol { margin: 0; padding-left: 1.3em; display: grid; gap: 14px; }
+.work li { color: var(--paper-ink); padding-left: 4px; }
+.work li::marker { font-weight: 600; color: var(--accent-deep); }
+.work li b { display: block; font-weight: 600; }
+.tline[data-ui] { margin: 0; background: var(--paper-ink); color: var(--paper); padding: clamp(16px, 2vw, 28px); }
+.tline svg { display: block; width: 100%; height: auto; }
+.tline .tl-px { fill: none; stroke: var(--paper); stroke-width: 2.5; stroke-linejoin: round; }
+.tline .tl-pos { fill: var(--accent); }
+.tline .tl-ax { fill: #aeb5c9; font: 500 13px var(--font); font-variant-numeric: tabular-nums; }
+.tline .tl-news { stroke: var(--blue); stroke-width: 2; stroke-dasharray: 4 4; }
+.tline .tl-lab { fill: var(--paper); font: 600 14px var(--font); }
+.tline .tl-win { fill: #222e52; }
+.work__fig { display: grid; gap: 6px; }
+.floor { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--paper-ink); }
+.floor video { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1) contrast(1.1); display: block; }
+.floor figcaption { padding: clamp(16px, 2vw, 28px); color: var(--paper); font-size: var(--step-body); text-wrap: pretty; align-self: end; }
+.floor figcaption b { display: block; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+.tline figcaption { margin-top: 12px; font-size: var(--step-small); color: var(--paper); }
+.tline figcaption i { display: inline-block; width: 12px; height: 12px; background: var(--accent); vertical-align: -1px; margin: 0 6px 0 0; }
+.tline figcaption i.w { background: #222e52; outline: 1px solid #aeb5c9; margin-left: 14px; }
+
+/* talk: e-comms */
+.talk { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 72px); align-items: start; }
+.talk figure { margin: 0; }
+.talk img { width: 100%; height: auto; display: block; filter: grayscale(1) contrast(1.05); }
+.talk figcaption { margin-top: 14px; color: var(--ink-hi); font-size: var(--step-body); text-wrap: pretty; }
+.talk figcaption b { color: var(--accent); font-weight: 600; }
+.lex { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 2.4vw, 32px) clamp(24px, 3vw, 40px); margin: clamp(24px, 3vw, 40px) 0 0; }
+.lex section { padding: 0; }
+.lex h3 { font-size: var(--step-lead); font-weight: 600; margin: 0 0 10px; color: var(--accent); letter-spacing: -0.01em; }
+.lex ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.lex li { background: var(--surface-2); color: var(--ink-hi); padding: 6px 10px; font-size: var(--step-small); }
+.lex p { margin: 10px 0 0; font-size: var(--step-small); }
+
+/* rules sheet */
+.rules__head { display: grid; grid-template-columns: 1fr 220px; gap: 32px; align-items: end; margin-bottom: 28px; }
+.rules__head p { margin: 12px 0 0; }
+.rules__head img { width: 100%; height: 260px; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.mtab--rules td:first-child { width: 24%; }
+
+/* cases */
+.cases { margin: 0; padding: 0; list-style: none; display: grid; gap: clamp(28px, 3vw, 44px); }
+.cases li { display: grid; grid-template-columns: 140px 4fr 5fr; gap: 6px clamp(16px, 3vw, 40px); align-items: start; }
+.cases .yr { font-size: var(--step-head); letter-spacing: -0.04em; line-height: 0.9; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cases h3 { font-size: var(--step-lead); font-weight: 600; margin: 0 0 6px; color: var(--ink-hi); letter-spacing: -0.01em; }
+.cases p { margin: 0; font-size: var(--step-body); }
+.cases p b { display: block; color: var(--blue); font-weight: 600; font-size: var(--step-small); margin-bottom: 2px; }
+
+/* gaps */
+.mgaps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px clamp(24px, 4vw, 48px); background: var(--paper-ink); padding: clamp(20px, 3vw, 40px); }
+.mgaps p { margin: 0; color: var(--paper) !important; }
+.mgaps b { display: block; color: var(--accent); margin-bottom: 6px; }
+.next { margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px clamp(24px, 4vw, 48px); }
+.next a { display: grid; gap: 6px; color: var(--paper-ink); text-decoration: none; transition: background-color var(--t-hover) var(--ease-out), transform var(--t-press) var(--ease-out); }
+.next a:hover b { text-decoration-color: var(--accent-deep); }
+.next a:active { transform: scale(0.98); }
+.next a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.next b { font-size: var(--step-lead); font-weight: 600; letter-spacing: -0.01em; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); transition: text-decoration-color var(--t-hover) var(--ease-out); }
+
+@media (max-width: 900px) {
+  .m-head, .lives, .clear, .work, .talk { grid-template-columns: 1fr; }
+  .lives figure, .verdict { position: static; }
+  .lives img { aspect-ratio: 4 / 3; }
+  .mgaps { grid-template-columns: 1fr 1fr; }
+  .cases li { grid-template-columns: 90px 1fr; }
+  .cases li > p { grid-column: 2; }
+}
+@media (max-width: 640px) {
+  .floor { grid-template-columns: 1fr; }
+  .seats li, .lex, .order, .mgaps, .next { grid-template-columns: 1fr; }
+  .cases li { grid-template-columns: 1fr; }
+  .cases li > p { grid-column: auto; }
+  .rules__head { grid-template-columns: 1fr 110px; gap: 16px; }
+  .rules__head img { height: 140px; }
+  .mtab thead { display: none; }
+  .mtab tr { display: grid; padding: 12px 0; border-bottom: 1px solid var(--paper-3); }
+  .mtab td, .mtab td:first-child, .mtab--lists td:first-child, .mtab--models td:first-child, .mtab--models td:nth-child(4), .mtab--rules td:first-child { width: auto; border: 0 !important; padding: 2px 0; }
+  .mtab .fam td { border-bottom: 3px solid var(--paper-ink) !important; padding-bottom: 6px; }
+  .mtab td[data-h]::before { content: attr(data-h) ": "; font-weight: 600; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .verdict.is-new { animation: none; }
+}
+</style>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__mark" href="./index.html">Rahul Das</a>
+  <nav class="bar__links" aria-label="Tools">
+    <a href="./surveillance-patterns.html">Patterns</a>
+    <a href="./equity-mnpi-surveillance.html" aria-current="page">MNPI</a>
+    <a href="./das.html">DAS</a>
+    <a href="./trade-surveillance-career-guide.html">Career guide</a>
+  </nav>
+  <a class="bar__action" href="./index.html#tools">All tools</a>
+</header>
+
+<main id="main">
+<section class="exhibit" aria-labelledby="page-title">
+  <div class="exhibit__room"><img src="assets/board-of-trade-pit-of-craziness-265184314.jpg" alt="" fetchpriority="high"></div>
+  <div class="exhibit__card">
+    <h1 id="page-title" class="exhibit__title">Equity and MNPI surveillance</h1>
+    <p class="exhibit__sub">How a firm keeps inside information away from its traders, and how surveillance catches it when it gets out. The lists, the barriers, the alert models, the rules and the cases.</p>
+    <dl class="exhibit__fields">
+      <dt>Re</dt><dd>Material non-public information, insider trading and equity market abuse</dd>
+      <dt>From</dt><dd>Rahul Das, Control Center Surveillance Analyst</dd>
+      <dt>Note</dt><dd>Thresholds are starting points to calibrate. Cases cited are public record.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- where MNPI lives -->
+<section class="desk" aria-labelledby="lives-h">
+  <div class="m-head">
+    <h2 id="lives-h">Where MNPI lives</h2>
+    <p>Information is material if a reasonable investor would want it before deciding to trade. It is non-public until it is out in a way the whole market can act on. A full-service firm holds that kind of information in six places.</p>
+  </div>
+  <div class="lives">
+    <figure>
+      <img src="assets/new-york-stock-exchange-post-13-1930.jpg" width="1050" height="1400" alt="Trading Post 13 from the New York Stock Exchange floor, 1930: a wood and brass booth with price indicators along the top and order slots below" loading="lazy">
+      <figcaption><b>Post 13, New York Stock Exchange, 1930.</b> Each listed stock traded at one post, in front of everyone. Today one stock trades on many exchanges and dark pools at once, and surveillance has to put the day back together from the audit trail.</figcaption>
+    </figure>
+    <ul class="seats">
+      <li><h3>Investment banking</h3><p><b>What it knows</b>Mergers, takeovers, financings and restructurings, often months before anyone else.</p><p><b>The barrier</b>Behind the wall. Bankers are on the deal team list. The issuer goes on the watch list the day the mandate starts.</p></li>
+      <li><h3>Equity capital markets</h3><p><b>What it knows</b>Follow-on offerings, block trades and IPO books. Wall-crossed investors learn it too.</p><p><b>The barrier</b>Wall-cross log with name, time and terms. Restricted list once the deal is public. Rule 105 screen at allocation.</p></li>
+      <li><h3>Research</h3><p><b>What it knows</b>Pending rating, target and estimate changes, before they publish.</p><p><b>The barrier</b>Research is kept apart from banking and trading under FINRA Rule 2241. Pending changes block trading under Rule 5280.</p></li>
+      <li><h3>Sales and trading</h3><p><b>What it knows</b>Large client orders and blocks in progress. That is MNPI about the market, not the issuer.</p><p><b>The barrier</b>Order entitlements by desk. Front running rules under FINRA Rule 5270. Employee trading pre-clearance.</p></li>
+      <li><h3>Wealth management</h3><p><b>What it knows</b>Clients who are executives and directors. They may share news, or ask for help with a 10b5-1 plan.</p><p><b>The barrier</b>Flags on insider accounts. Plan intake checks. Rule 144 and Form 144 review before any sale.</p></li>
+      <li><h3>The issuer itself</h3><p><b>What it knows</b>Earnings before release, trial results, lost customers, the next deal.</p><p><b>The barrier</b>Blackout windows around earnings, pre-clearance for insiders, Form 4 filings within two business days and Reg FD for disclosure.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- control room lists -->
+<div class="page-body">
+  <div class="m-head">
+    <h2 id="lists-h">The control room's lists</h2>
+    <p>The control room decides who may trade what. It runs five lists and keeps every change with a time stamp, because the first question in any inquiry is who knew and when.</p>
+  </div>
+  <table class="mtab mtab--lists" aria-labelledby="lists-h">
+    <thead><tr><th scope="col">List</th><th scope="col">What goes on it</th><th scope="col">Who sees it</th><th scope="col">What it does to trading</th><th scope="col">When a name comes off</th></tr></thead>
+    <tbody>
+      <tr><td>Watch list</td><td data-h="Goes on">Any issuer where a part of the firm holds MNPI: a new mandate, a sounding, a confidential pitch.</td><td data-h="Seen by">Control room and compliance only. Often called the grey list.</td><td data-h="Effect">No block. Every trade in the name, by anyone, is reviewed for a link to the people over the wall.</td><td data-h="Off">The deal is public, dropped or closed.</td></tr>
+      <tr><td>Restricted list</td><td data-h="Goes on">Issuers in a public deal, in a Reg M restricted period, or where the firm must look neutral.</td><td data-h="Seen by">The whole firm. Telling people is the point.</td><td data-h="Effect">Blocks employee and proprietary trading, and often solicited client trades and research.</td><td data-h="Off">The offering closes or the restricted period ends.</td></tr>
+      <tr><td>Wall-cross and insider log</td><td data-h="Goes on">Every person brought over the wall, inside and outside the firm, with time and terms.</td><td data-h="Seen by">Control room and legal.</td><td data-h="Effect">Sets the population for every look-back if the stock moves.</td><td data-h="Off">Kept on file. Records stay after the deal.</td></tr>
+      <tr><td>Research pending</td><td data-h="Goes on">Names with a rating, target or estimate change in draft or review.</td><td data-h="Seen by">Research management and compliance.</td><td data-h="Effect">Blocks the analyst and desks from trading ahead of the report under FINRA Rules 2241 and 5280.</td><td data-h="Off">The report publishes and the quiet period ends.</td></tr>
+      <tr><td>Employee pre-clearance</td><td data-h="Goes on">Every employee and household account, disclosed under FINRA Rule 3210 and the code of ethics.</td><td data-h="Seen by">Compliance and the employee.</td><td data-h="Effect">Approval for each trade, good for one day. A 30-day hold is common. Trades are checked against all lists after the fact.</td><td data-h="Off">The person leaves the firm.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- live thing: pre-clearance -->
+<section class="desk" aria-labelledby="clear-h">
+  <div class="m-head">
+    <h2 id="clear-h">Pre-clear a trade</h2>
+    <p>Every employee trade goes through a check like this one before it reaches the market. Pick who is asking, the status of the stock and the trade. The decision follows the order the control room uses.</p>
+  </div>
+  <div class="clear" id="clear">
+    <div class="clear__q">
+      <fieldset><legend>Who is asking</legend><div class="opts" data-k="who">
+        <button type="button" data-v="banker" aria-pressed="true">Deal team banker</button>
+        <button type="button" data-v="analyst" aria-pressed="false">Research analyst</button>
+        <button type="button" data-v="trader" aria-pressed="false">Sales trader</button>
+        <button type="button" data-v="ops" aria-pressed="false">Operations</button>
+      </div></fieldset>
+      <fieldset><legend>Status of the stock</legend><div class="opts" data-k="list">
+        <button type="button" data-v="none" aria-pressed="true">On no list</button>
+        <button type="button" data-v="watch" aria-pressed="false">On the watch list</button>
+        <button type="button" data-v="research" aria-pressed="false">Research change pending</button>
+        <button type="button" data-v="restricted" aria-pressed="false">On the restricted list</button>
+      </div></fieldset>
+      <fieldset><legend>The trade</legend><div class="opts" data-k="trade">
+        <button type="button" data-v="buy" aria-pressed="true">Buy shares</button>
+        <button type="button" data-v="sell" aria-pressed="false">Sell shares held a year</button>
+        <button type="button" data-v="options" aria-pressed="false">Buy short-dated calls</button>
+        <button type="button" data-v="flip" aria-pressed="false">Sell shares bought 9 days ago</button>
+      </div></fieldset>
+    </div>
+    <div class="verdict" id="verdict" data-v="ok" role="status" aria-live="polite">
+      <h3 id="v-word">Approved</h3>
+      <p id="v-why">Approved for today only. Trade through your disclosed account. Compliance still reviews the fill against every list after it prints, under FINRA Rule 3110(d).</p>
+      <p class="verdict__rule" id="v-rule">FINRA Rule 3110(d); firm code of ethics</p>
+    </div>
+  </div>
+  <ol class="order" aria-label="The order of the checks">
+    <li><b>Restricted list.</b> A restricted name is closed to every employee. Nothing else matters.</li>
+    <li><b>Watch list.</b> Anyone over the wall is denied. Anyone else goes to the control room, which answers without saying why.</li>
+    <li><b>Research pending.</b> Analysts and desks are blocked until the report is out.</li>
+    <li><b>Holding period.</b> Selling inside 30 days is denied unless compliance grants a hardship or loss exception.</li>
+    <li><b>Options.</b> Short-dated calls and puts get a second look. Most firms ban naked options for staff.</li>
+    <li><b>Approved,</b> for one trading day, then reviewed after the fact with every other trade.</li>
+  </ol>
+</section>
+
+<!-- alert models -->
+<div class="page-body">
+  <div class="m-head">
+    <h2 id="models-h">Equity alert models</h2>
+    <p>Lists stop the trades the firm can see coming. Fourteen alert models find the rest. Each one says what it catches, how it works, where I would set the first threshold and what data it needs.</p>
+  </div>
+  <table class="mtab mtab--models" aria-labelledby="models-h">
+    <thead><tr><th scope="col">Model</th><th scope="col">Catches</th><th scope="col">How it works</th><th scope="col">First threshold</th><th scope="col">Data</th></tr></thead>
+    <tbody>
+      <tr class="fam"><td colspan="5">MNPI</td></tr>
+      <tr><td>Pre-news positioning</td><td data-h="Catches">Insider trading, tipping</td><td data-h="How">For every material event (8-K, deal, earnings surprise, FDA decision), look back 30 days. Rank accounts by profit made or loss avoided, how new the position is and its share of the account.</td><td data-h="Threshold">Event move of 10% or 3 standard deviations; position opened in the window; gain over $10,000</td><td data-h="Data">News feed, CAT, positions, KYC</td></tr>
+      <tr><td>Options before news</td><td data-h="Catches">Insider trading through options</td><td data-h="How">Out-of-the-money, short-dated contracts bought before the event, against the contract's normal volume.</td><td data-h="Threshold">Volume 5 times the 20-day average; expiry within 45 days; strike 10% or more out of the money</td><td data-h="Data">OPRA, option positions</td></tr>
+      <tr><td>Linked accounts</td><td data-h="Catches">Tipping chains</td><td data-h="How">Cluster accounts that traded the same way before the same event. Link them by address, phone, device, IP, employer and surname.</td><td data-h="Threshold">Two or more linked accounts, same side, same window</td><td data-h="Data">KYC, device and login logs, CAT customer data</td></tr>
+      <tr><td>Peer set look-back</td><td data-h="Catches">Shadow trading</td><td data-h="How">Run the pre-news model on peers: same SIC code, competitors named in the 10-K, and stocks with high return correlation.</td><td data-h="Threshold">Correlation of 0.6 or more; peer moved 5% on the event</td><td data-h="Data">Correlation tables, 10-K filings</td></tr>
+      <tr><td>Employee trading</td><td data-h="Catches">Staff trading on what the firm knows</td><td data-h="How">Every employee and household trade against the lists at the time of the trade, plus the pre-clearance match and holding period.</td><td data-h="Threshold">Any trade in a listed name; any trade with no pre-clearance</td><td data-h="Data">HR records, outside account feeds, lists</td></tr>
+      <tr><td>Firm trading against research</td><td data-h="Catches">Trading ahead of research</td><td data-h="How">Desk trades in the same direction as a rating change, between draft time and publish time.</td><td data-h="Threshold">Any same-side trade over 2 times the desk's 20-day norm</td><td data-h="Data">Research system logs, firm trades</td></tr>
+      <tr><td>Wall-cross follow-up</td><td data-h="Catches">Wall-crossing leaks, Rule 105</td><td data-h="How">Trading by sounded investors from sounding to launch. Screen allocations for short sales in the restricted period.</td><td data-h="Threshold">Any short sale or put buy in the window</td><td data-h="Data">Wall-cross log, allocation book, blue sheets</td></tr>
+      <tr><td>Plan timing</td><td data-h="Catches">Rule 10b5-1 plan abuse</td><td data-h="How">Days from plan adoption to the next material disclosure, the share of holdings sold and any late changes.</td><td data-h="Threshold">Adoption within 60 days before a material disclosure</td><td data-h="Data">Plan documents, Form 4, Form 144</td></tr>
+      <tr class="fam"><td colspan="5">Equity market abuse</td></tr>
+      <tr><td>Marking the close and auctions</td><td data-h="Catches">Closing price and auction games</td><td data-h="How">An account's share of closing volume, the price impact and any position it benefits. Auction orders cancelled near the cutoff.</td><td data-h="Threshold">20% of closing auction volume; close moved 1% or more</td><td data-h="Data">Auction and imbalance feeds</td></tr>
+      <tr><td>Layering and spoofing</td><td data-h="Catches">Order book manipulation</td><td data-h="How">Orders at three or more levels on one side, a fill on the other side, then mass cancels.</td><td data-h="Threshold">80% of layered size cancelled within 5 seconds of the fill</td><td data-h="Data">Order messages, CAT</td></tr>
+      <tr><td>Wash and self-trades</td><td data-h="Catches">Fake volume</td><td data-h="How">The same beneficial owner on both sides, directly or through linked accounts.</td><td data-h="Threshold">Any match not stopped by self-match prevention</td><td data-h="Data">CAT, account linkage</td></tr>
+      <tr><td>Locates and fails</td><td data-h="Catches">Naked short selling</td><td data-h="How">Short sales with no locate on file, and fails not closed out by the Rule 204 deadline.</td><td data-h="Threshold">Any short sale with no locate; any open fail past the deadline</td><td data-h="Data">Locate log, stock record, CNS fails</td></tr>
+      <tr><td>Issuer buybacks</td><td data-h="Catches">Rule 10b-18 breaches</td><td data-h="How">Each repurchase tested on the four conditions: one broker, timing, price and volume.</td><td data-h="Threshold">Any breach, scored higher near an offering or pricing</td><td data-h="Data">Issuer orders, ADTV, tape</td></tr>
+      <tr><td>Pump and dump signals</td><td data-h="Catches">Promotions in thin stocks</td><td data-h="How">Volume spikes in low-float stocks that line up with paid promotions or social posts, followed by sales from early holders.</td><td data-h="Threshold">Volume 10 times the 20-day average; float under 10 million shares</td><td data-h="Data">Tape, social and promotion feeds, deposits of shares</td></tr>
+    </tbody>
+  </table>
+  <p class="m-note">Thresholds are where I would start, not industry standards. Each one gets tuned to the firm's own flow, then tested below the line every quarter.</p>
+</div>
+
+<!-- working the alert -->
+<div class="page-body">
+  <div class="m-head">
+    <h2 id="work-h">Working an MNPI alert</h2>
+    <p>An insider trading case is built backward from the news. The chart shows the shape that starts most of them: a quiet stock, a position built in the days before, then the jump.</p>
+  </div>
+  <div class="work">
+    <ol aria-labelledby="work-h">
+      <li><b>Fix the event.</b> Note the exact time the news went public and the price move it caused.</li>
+      <li><b>Set the window.</b> Thirty days back is the default. Go further for deals with long timelines.</li>
+      <li><b>Build the population.</b> Everyone who traded the stock, its options and its close peers in the window.</li>
+      <li><b>Cut the noise.</b> Drop market makers, index funds and accounts that trade the name every week.</li>
+      <li><b>Link the rest.</b> Match accounts to the insider list, the wall-cross log, employees and their households.</li>
+      <li><b>Read the talk.</b> Pull e-comms and call records around each trade for the top names.</li>
+      <li><b>Write the memo.</b> Timeline, who knew, who traded, profit, the links, and what would explain it innocently.</li>
+      <li><b>Escalate.</b> Refer to legal, file a SAR where it applies, and answer FINRA or SEC requests.</li>
+    </ol>
+    <div class="work__fig">
+    <figure class="tline" data-ui aria-labelledby="tl-cap">
+      <svg viewBox="0 0 640 320" role="img" aria-label="Price of the target stock and the account's call position over 12 days. The price stays near 40 dollars, then jumps to 53 on the day of the news. The account builds its position on days minus 3 and minus 2.">
+        <rect class="tl-win" x="40" y="20" width="400" height="250"/>
+        <text class="tl-lab" x="50" y="42">30-day look-back window (last 10 days shown)</text>
+        <rect class="tl-pos" x="300" y="210" width="28" height="60"/>
+        <rect class="tl-pos" x="340" y="150" width="28" height="120"/>
+        <rect class="tl-pos" x="380" y="150" width="28" height="120"/>
+        <rect class="tl-pos" x="420" y="150" width="28" height="120"/>
+        <line class="tl-news" x1="474" y1="20" x2="474" y2="270"/>
+        <text class="tl-lab" x="484" y="42">News, 07:00</text>
+        <polyline class="tl-px" points="54,200 94,204 134,198 174,202 214,199 254,203 294,196 334,194 374,197 414,193 474,90 514,86 554,84 594,88"/>
+        <text class="tl-ax" x="44" y="292">Day -10</text>
+        <text class="tl-ax" x="286" y="292">-4</text>
+        <text class="tl-ax" x="330" y="292">-3</text>
+        <text class="tl-ax" x="370" y="292">-2</text>
+        <text class="tl-ax" x="410" y="292">-1</text>
+        <text class="tl-ax" x="466" y="292">0</text>
+        <text class="tl-ax" x="580" y="292">+3</text>
+        <text class="tl-ax" x="600" y="196">$40</text>
+        <text class="tl-ax" x="600" y="80">$53</text>
+      </svg>
+      <figcaption id="tl-cap"><i aria-hidden="true"></i>Account's call position<i class="w" aria-hidden="true"></i>Look-back window. Illustrative numbers.</figcaption>
+    </figure>
+    <figure class="floor" aria-labelledby="floor-cap">
+      <video muted loop playsinline autoplay preload="metadata" poster="assets/nyse-floor-poster.jpg" width="640" height="480" aria-hidden="true">
+        <source src="assets/nyse-floor.webm" type="video/webm">
+        <source src="assets/nyse-floor.mp4" type="video/mp4">
+      </video>
+      <figcaption id="floor-cap"><b>Word of mouth, 1950s.</b> On the floor a tip moved from one broker to the next in seconds and left no record. Today it leaves orders, fills and messages, and the case is built from those.</figcaption>
+    </figure>
+    </div>
+  </div>
+</div>
+
+<!-- talk: e-comms -->
+<section class="desk" aria-labelledby="talk-h">
+  <div class="talk">
+    <figure>
+      <img src="assets/daumier-unlicensed-broker-1848.jpg" width="899" height="1200" alt="Daumier lithograph, 1848: two men share a drink at a counter while a third waits behind them" loading="lazy">
+      <figcaption><b>Honoré Daumier, 1848.</b> Two men talk over a drink about the Bourse, where one now deals without a licence. Tips still pass in conversation. That is why e-comms review sits next to trade alerts.</figcaption>
+    </figure>
+    <div>
+      <h2 id="talk-h">What the talk gives away</h2>
+      <p>Trades show what happened. Messages show intent and who knew. Firms must keep business messages under SEA Rule 17a-4, and the SEC has fined firms more than $2 billion since 2021 for staff using texts and apps it could not see. Lexicons flag phrases like these for a human to read.</p>
+      <div class="lex">
+        <section aria-labelledby="lx1"><h3 id="lx1">Secrecy</h3><ul><li>keep this between us</li><li>don't put this in writing</li><li>delete after reading</li><li>you didn't hear it from me</li></ul></section>
+        <section aria-labelledby="lx2"><h3 id="lx2">Timing</h3><ul><li>get in before Thursday</li><li>before the call</li><li>it's happening next week</li><li>after the board meets</li></ul></section>
+        <section aria-labelledby="lx3"><h3 id="lx3">Certainty</h3><ul><li>can't lose</li><li>trust me on this one</li><li>it's done</li><li>back up the truck</li></ul></section>
+        <section aria-labelledby="lx4"><h3 id="lx4">Off channel</h3><ul><li>call my cell</li><li>text me</li><li>move to WhatsApp</li><li>Signal</li></ul><p>Code names such as "Project Falcon" go into the lexicon the day the deal opens.</p></section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- rules -->
+<div class="page-body">
+  <div class="rules__head">
+    <div>
+      <h2 id="rules-h">The rules, in one place</h2>
+      <p>What each rule requires, in a sentence. The cases that set the limits follow below.</p>
+    </div>
+    <img src="assets/thomas-edison-stock-ticker-nmah-jn2014-3625.jpg" width="1200" height="1484" alt="Thomas Edison's Universal stock printer under a glass dome" loading="lazy">
+  </div>
+  <table class="mtab mtab--rules" aria-labelledby="rules-h">
+    <thead><tr><th scope="col">Rule</th><th scope="col">What it requires</th></tr></thead>
+    <tbody>
+      <tr class="fam"><td colspan="2">Insider trading law</td></tr>
+      <tr><td>SEA §10(b) and Rule 10b-5</td><td>Bars fraud in connection with buying or selling a security. Trading on MNPI in breach of a duty is fraud under it.</td></tr>
+      <tr><td>Rule 10b5-1</td><td>A person trades "on the basis of" MNPI if aware of it when trading. Pre-set plans are a defence. Since 2023, officers and directors wait 90 to 120 days before a plan's first trade, others wait 30, and single-trade plans are limited to one a year.</td></tr>
+      <tr><td>Rule 10b5-2</td><td>Creates a duty of trust when someone agrees to keep a secret, when two people share confidences as a habit, and between spouses, parents, children and siblings.</td></tr>
+      <tr><td>Rule 14e-3</td><td>Bars trading on non-public tender offer news from the bidder or target. No breach of duty is needed.</td></tr>
+      <tr><td>SEA §21A</td><td>Civil penalty up to three times the profit made or loss avoided. Firms that fail to supervise can pay too.</td></tr>
+      <tr><td>SEA §16(a) and §16(b)</td><td>Officers, directors and 10% holders report trades on Form 4 within two business days. Profits from a buy and sell within six months go back to the company.</td></tr>
+      <tr class="fam"><td colspan="2">Firm duties</td></tr>
+      <tr><td>SEA §15(g)</td><td>Broker-dealers must keep and enforce written policies to stop misuse of MNPI.</td></tr>
+      <tr><td>Advisers Act §204A and Rule 204A-1</td><td>The same duty for advisers, plus a code of ethics: access persons report holdings and trades, and need approval for IPOs and private placements.</td></tr>
+      <tr><td>FINRA Rule 3110(d)</td><td>Firms review employee and firm trades for insider trading, investigate what they find and report those investigations to FINRA each quarter.</td></tr>
+      <tr><td>FINRA Rule 3210</td><td>Employees need the firm's written consent to hold an account at another firm, and the firm can get duplicate statements.</td></tr>
+      <tr><td>Reg FD</td><td>An issuer that shares material news with analysts or investors must make it public at the same time, or promptly if the slip was unintentional.</td></tr>
+      <tr><td>Reg S-K Item 408</td><td>Issuers disclose their insider trading policies and each officer or director plan adoption or termination.</td></tr>
+      <tr class="fam"><td colspan="2">Research and offerings</td></tr>
+      <tr><td>FINRA Rule 2241</td><td>Separates research from banking, sets quiet periods, and bars analysts from trading against their own ratings or around their reports.</td></tr>
+      <tr><td>FINRA Rule 5280</td><td>Bars firm trading based on knowledge of a coming research report.</td></tr>
+      <tr><td>FINRA Rules 5130 and 5131</td><td>Bar IPO allocations to restricted persons, spinning to executives and allocations traded for business.</td></tr>
+      <tr><td>Reg M Rules 101, 102 and 105</td><td>Limit buying by underwriters and issuers during an offering, and bar buying in an offering after shorting in the restricted period.</td></tr>
+      <tr><td>Rule 10b-18</td><td>A safe harbor for issuer buybacks that use one broker a day, avoid the open and the close, pay no more than the independent bid and stay within 25% of volume.</td></tr>
+      <tr class="fam"><td colspan="2">Equity market rules</td></tr>
+      <tr><td>SEA §9(a)(2) and FINRA Rule 2020</td><td>Bar trades that create activity or move prices to draw others in.</td></tr>
+      <tr><td>FINRA Rules 5270 and 5320</td><td>Bar trading ahead of a customer block the firm knows about, and ahead of customer orders it holds.</td></tr>
+      <tr><td>Reg SHO</td><td>Requires a locate before a short sale, close-out of fails under Rule 204, and the short sale price test under Rule 201 after a 10% drop.</td></tr>
+      <tr><td>SEC Rule 15c3-5</td><td>Firms with market access must run pre-trade risk and regulatory checks, including restricted list blocks.</td></tr>
+      <tr><td>SEC Rule 613 (CAT)</td><td>Every order, route, change, cancel and fill across U.S. equities and options goes to one audit trail, with customer identity kept apart.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- cases -->
+<section class="desk" aria-labelledby="cases-h">
+  <div class="m-head">
+    <h2 id="cases-h">Cases that set the limits</h2>
+    <p>Each one changed what surveillance has to look for. All are public record.</p>
+  </div>
+  <ol class="cases">
+    <li><span class="yr">1983</span><div><h3>Dirks v. SEC</h3><p>The Supreme Court held that a tippee is liable only if the insider broke a duty for a personal benefit.</p></div><p><b>What it changed</b>Every tipping case has to show what the insider got: money, a favour, or a gift to a friend.</p></li>
+    <li><span class="yr">1997</span><div><h3>United States v. O'Hagan</h3><p>A lawyer traded options on a client's tender offer target. The Court upheld the misappropriation theory and Rule 14e-3.</p></div><p><b>What it changed</b>Outsiders who steal information from their employer or client are covered, not only company insiders.</p></li>
+    <li><span class="yr">2011</span><div><h3>Galleon Group</h3><p>Raj Rajaratnam was convicted on 14 counts and sentenced to 11 years. Prosecutors used wiretaps in an insider case for the first time at that scale.</p></div><p><b>What it changed</b>Expert networks came under review, and firms began logging calls with outside consultants.</p></li>
+    <li><span class="yr">2013</span><div><h3>SAC Capital</h3><p>The fund pleaded guilty to insider trading charges and paid $1.8 billion in total penalties.</p></div><p><b>What it changed</b>A firm can be charged for failing to stop its staff. Supervision became part of every case.</p></li>
+    <li><span class="yr">2016</span><div><h3>Salman v. United States</h3><p>The Court held that a gift of inside information to a relative is a personal benefit.</p></div><p><b>What it changed</b>Family and friend tips are easier to prove. Household account links matter more.</p></li>
+    <li><span class="yr">2023</span><div><h3>Rule 10b5-1 amendments take effect</h3><p>The SEC added cooling-off periods, director and officer certifications, and limits on overlapping and single-trade plans.</p></div><p><b>What it changed</b>Plan adoption dates became a surveillance field, set against the company's calendar.</p></li>
+    <li><span class="yr">2024</span><div><h3>SEC v. Panuwat</h3><p>A jury found an executive liable for buying options in a rival company on news of his own company's sale.</p></div><p><b>What it changed</b>Look-backs now cover peers. Insider policies name "any public company".</p></li>
+    <li><span class="yr">2024</span><div><h3>United States v. Peizer</h3><p>A CEO was convicted of insider trading for sales made through 10b5-1 plans he set up while holding bad news.</p></div><p><b>What it changed</b>A plan is no shield if it was adopted in bad faith. Plan timing models followed.</p></li>
+    <li><span class="yr">2024</span><div><h3>Morgan Stanley block trading</h3><p>The firm paid about $249 million to settle SEC and DOJ cases over leaking block trade details to investors who traded ahead of them.</p></div><p><b>What it changed</b>Block desks now get the same surveillance as deal teams: who was told, when, and what they traded.</p></li>
+  </ol>
+</section>
+
+<!-- gaps and next -->
+<div class="page-body">
+  <div class="m-head">
+    <h2 id="gaps-h">Where it still falls short</h2>
+    <p>The models above catch the textbook case. These are the places where real cases still slip through.</p>
+  </div>
+  <div class="mgaps" aria-labelledby="gaps-h">
+    <p><b>Accounts at other firms.</b> A tippee rarely trades at the tipper's firm. Blue sheets take weeks, and CAT customer data is open to regulators, not to firms.</p>
+    <p><b>Peers and ETFs.</b> Few firms run look-backs on peers, sector ETFs or options on them. Shadow trading lives there.</p>
+    <p><b>Off-channel talk.</b> The tip that matters is often a text on a personal phone. Lexicons only see what the firm keeps.</p>
+    <p><b>Thin news feeds.</b> Pre-news models need a clean list of material events with exact times. Small-cap news is late, messy or missing.</p>
+    <p><b>Event contracts and tokens.</b> Prediction markets list contracts on earnings, deals and FDA decisions. A tip can now trade outside the stock market altogether.</p>
+    <p><b>Too many alerts.</b> Look-backs on every 8-K bury analysts. Scoring by newness, size and links is what keeps the queue workable.</p>
+  </div>
+  <ul class="next" aria-label="Related tools">
+    <li><a href="./surveillance-patterns.html#tipping"><b>Replay the MNPI patterns</b><!-- taste-skill-ignore --><span>Tipping, shadow trading, 10b5-1 abuse, research and wall-cross leaks, step by step.</span></a></li>
+    <li><a href="./python-sql-trade-surveillance.html#insider"><b>Code an insider look-back</b><span>A Python script that ranks who built a position before the news.</span></a></li>
+    <li><a href="./trade-surveillance-career-guide.html"><b>Trade surveillance career guide</b><span>Roles, skills and how to get into the field.</span></a></li>
+  </ul>
+</div>
+</main>
+
+<footer class="back">
+  <div class="back__card">
+    <p class="back__name">Rahul Das</p>
+    <div class="back__row">
+      <p>Trade surveillance and compliance technology in Chicago. Every tool here is free to use.</p>
+      <ul class="back__links">
+        <li><a href="./index.html">Portfolio</a></li>
+        <li><a href="./index.html#tools">All tools</a></li>
+        <li><a href="mailto:rdas0541@gmail.com">rdas0541@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/rahul-das-capm/" rel="noopener">LinkedIn</a></li>
+        <li><a href="./Rahul_Das_Resume.pdf" target="_blank" rel="noopener">Résumé, PDF</a></li>
+      </ul>
+    </div>
+    <p class="back__credit">Pictures: <a href="https://commons.wikimedia.org/wiki/File:Board_Of_Trade_Pit_Of_Craziness_(265184314).jpg" rel="noopener">Board of Trade pit</a>, Richie Diesterheft, CC BY 2.0; <a href="https://n2t.net/ark:/65665/ng49ca746ac-61bf-704b-e053-15f76fa0b4fa" rel="noopener">New York Stock Exchange Post #13, 1930</a>, Smithsonian, CC0; <a href="https://www.artic.edu/artworks/76414" rel="noopener">Tout ce qu'on voudra, No. 29</a>, Honoré Daumier, 1848, Art Institute of Chicago, CC0; <a href="https://commons.wikimedia.org/wiki/File:Thomas_Edison_stock_ticker_NMAH-JN2014-3625.jpg" rel="noopener">Edison stock ticker</a>, Jaclyn Nash, Smithsonian, public domain; trading floor footage from <a href="https://archive.org/details/big_board" rel="noopener">The Big Board</a>, On Film, Inc., Prelinger Archives, public domain.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.getElementById('clear');
+  if (!root) return;
+  const s = { who: 'banker', list: 'none', trade: 'buy' };
+  const box = document.getElementById('verdict');
+  const word = document.getElementById('v-word'), why = document.getElementById('v-why'), rule = document.getElementById('v-rule');
+  const decide = ({ who, list, trade }) => {
+    if (list === 'restricted') return ['no', 'Denied', 'The stock is on the restricted list. It is closed to every employee and the firm\'s own accounts until the control room lifts it.', 'SEA §15(g); firm restricted list policy'];
+    if (list === 'watch' && who === 'banker') return ['no', 'Denied', 'You are on a deal team and the stock is on the watch list. Assume you are over the wall on it. The request is logged.', 'SEA §15(g); information barrier policy'];
+    if (list === 'watch') return ['ask', 'Sent to the control room', 'The watch list is secret, so you will not be told why. The control room checks for any link to the people over the wall, then approves or declines.', 'SEA §15(g); FINRA Rule 3110(d)'];
+    if (list === 'research' && who === 'analyst') return ['no', 'Denied', 'A research change is pending. Analysts may not trade against their own rating, and most firms bar them from a covered stock for 30 days before a report and 5 days after.', 'FINRA Rule 2241'];
+    if (list === 'research' && who === 'trader') return ['no', 'Denied', 'Desks and their staff cannot trade on knowledge of a coming research report. The block holds until the report is out.', 'FINRA Rule 5280'];
+    if (list === 'research') return ['ask', 'Sent to the control room', 'A research change is pending. The control room checks whether you could have seen it before it approves.', 'FINRA Rule 5280; firm research policy'];
+    if (trade === 'flip') return ['no', 'Denied', 'The firm sets a 30-day minimum hold. Selling after 9 days needs a hardship or loss exception approved in writing.', 'Firm code of ethics; FINRA Rule 3110(d)'];
+    if (trade === 'options') return ['ask', 'Sent to compliance', 'Short-dated calls get a second look. They are the instrument of choice in insider cases. Most firms allow only covered or long-dated options.', 'Firm code of ethics; FINRA Rule 3110(d)'];
+    return ['ok', 'Approved', 'Approved for today only. Trade through your disclosed account. Compliance still reviews the fill against every list after it prints, under FINRA Rule 3110(d).', 'FINRA Rule 3110(d); firm code of ethics'];
+  };
+  const render = () => {
+    const [v, w, y, r] = decide(s);
+    box.dataset.v = v; word.textContent = w; why.textContent = y; rule.textContent = r;
+    box.classList.remove('is-new'); void box.offsetWidth; box.classList.add('is-new');
+  };
+  root.querySelectorAll('.opts').forEach((grp) => {
+    grp.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      grp.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      s[grp.dataset.k] = b.dataset.v; render();
+    });
+  });
+})();
+</script>
+<script type="module" src="assets/motion/main.js"></script>
+</body>
+</html>

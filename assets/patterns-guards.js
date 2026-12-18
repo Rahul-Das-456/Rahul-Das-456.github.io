@@ -152,4 +152,58 @@ window.GUARDS = {
     ['Free-riding alert', 'Surveillance', 'Alert when a cash account sells a position before the purchase settles and uses the proceeds to pay for it.'],
     ['Automatic freeze', 'Oversight', 'Apply the 90-day freeze in the system as soon as the alert is confirmed, and notify the customer in writing.'],
   ],
+  'tipping': [
+    ['Issuer insider lists and exchange look-backs', 'Exchange', 'FINRA and the exchanges review trading before material news and send blue sheet requests to every firm with unusual activity. Issuers keep insider lists with the time each person was told.'],
+    ['Pre-clearance with household accounts', 'Pre-trade', 'Make employees disclose household and controlled accounts, and pre-clear trades in all of them. A tippee is often a relative, so a policy that covers only the employee misses the case.'],
+    ['Linked-account clustering model', 'Surveillance', 'Run every news event backward over 30 days. Group accounts that traded the same direction, then link them through shared addresses, phones, devices, employers and surnames. Score a cluster higher than any single account.'],
+    ['Training on Dirks and Salman', 'Oversight', 'Teach that a tip to a friend or relative counts as a personal benefit, and that a remote tippee who knows the source is liable too. Attest every year.'],
+  ],
+  'shadow-trading': [
+    ['Sector-wide event review', 'Exchange', 'Regulators now look at peers when a deal is announced. FINRA look-backs can pull trading in the whole niche, not only the target.'],
+    ['Policy that names peers', 'Pre-trade', 'Write the insider trading policy to bar trading any company\'s securities on information learned at work. Add the firm\'s closest competitors and partners to the pre-clearance list during sensitive projects.'],
+    ['Peer-set look-back model', 'Surveillance', 'For every material event, build a peer set from SIC code, named competitors and 1-year return correlation above 0.6. Run the insider trading model on each peer, weighted by how much it moved on the news.'],
+    ['Peer awareness training', 'Oversight', 'Use the 2024 Panuwat verdict as a case study in training. Most employees still think only their own stock is off limits.'],
+  ],
+  'plan-abuse': [
+    ['Form 4 and plan disclosure', 'Exchange', 'Since 2023, Form 4 has a box for trades under a 10b5-1 plan and issuers disclose plan adoptions and terminations each quarter. Regulators mine these filings for plans adopted near bad news.'],
+    ['Plan intake checklist', 'Pre-trade', 'Before a broker accepts a plan, confirm the officer certified no MNPI, the cooling-off period, no overlapping plans and at most one single-trade plan in 12 months. Reject plans adopted in a blackout window.'],
+    ['Plan timing model', 'Surveillance', 'Score each plan by days between adoption and the next material disclosure, the share of holdings it sells, and any change made within 90 days of the first sale. Review the top decile by hand.'],
+    ['General counsel sign-off', 'Oversight', 'Require legal to review every executive plan against the board calendar. Keep a record of what was pending when the plan was approved.'],
+  ],
+  'research-ahead': [
+    ['Research publication controls', 'Exchange', 'FINRA Rule 5280 requires firms to keep barriers between research and trading. FINRA examiners test publish logs against firm trading.'],
+    ['Pending-research restriction', 'Pre-trade', 'When a rating, target or estimate change enters review, put the name on the watch list automatically from the research system. Block employee trades and send desk trades to compliance until the report is out.'],
+    ['Research front running model', 'Surveillance', 'Join the research system\'s draft and publish times to firm and employee trades. Alert on same-direction trades between draft and publish, scored by size against the desk\'s 20-day norm.'],
+    ['Research and trading chaperoning', 'Oversight', 'Under FINRA Rule 2241, chaperone calls between research and sales or trading, and review analyst communications before rating changes.'],
+  ],
+  'wall-cross': [
+    ['Offering disclosure and Reg FD', 'Exchange', 'Issuers can share deal news with investors who agree to confidentiality under Reg FD. The bank records each agreement and the time.'],
+    ['Wall-cross log and allocation gate', 'Pre-trade', 'Log every sounding with person, time and terms. Before allocating, screen each buyer for short sales in the Rule 105 window and cut any that fail.'],
+    ['Post-sounding trading model', 'Surveillance', 'Match the wall-cross log to trading by every sounded investor, through any broker, from the sounding to the launch. Alert on short sales, put buys or sales of long positions.'],
+    ['Control room ownership', 'Oversight', 'The control room owns the wall-cross log and the watch list. It adds the issuer the moment the first investor is sounded.'],
+  ],
+  'tender-offer': [
+    ['Tender offer filings', 'Exchange', 'Schedule TO filings make the bid public. Regulators run look-backs from that date for unusual buying in the target.'],
+    ['Deal working group lists', 'Pre-trade', 'Banks and law firms keep a list of everyone staffed on a deal, with dates. Block their trades in both the bidder and target.'],
+    ['Pre-bid buying model', 'Surveillance', 'Run a look-back from every tender offer. Score new accounts, accounts funded just before the buy, and buyers who work at advisers, printers or banks.'],
+    ['Adviser and vendor training', 'Oversight', 'Train staff at outside counsel, financial printers and IT vendors that Rule 14e-3 applies to them with no fiduciary duty needed.'],
+  ],
+  'auction-imbalance': [
+    ['Auction cutoffs and cancel limits', 'Exchange', 'Exchanges stop accepting closing orders, or stop cancels, at set times before the close. These cutoffs limit how late an order can be pulled.'],
+    ['Auction order size limit', 'Pre-trade', 'Flag auction orders larger than a set share of the stock\'s average closing volume. Require a second approval above the limit.'],
+    ['Auction cancel model', 'Surveillance', 'Alert on auction orders that move the indicative price and are cancelled close to the cutoff, with opposite-side fills while they rested. Score repeat behaviour across days.'],
+    ['Rebalance day review', 'Oversight', 'Review closing activity on index rebalance and options expiry days as a set, since that is when the close matters most.'],
+  ],
+  'ipo-allocation': [
+    ['FINRA new issue rules', 'Exchange', 'FINRA Rule 5130 bars allocations to restricted persons such as broker-dealer staff. Rule 5131 bars spinning and quid pro quo allocations.'],
+    ['Allocation approval workflow', 'Pre-trade', 'Each allocation needs a written reason and a check against restricted persons and banking prospects before the book closes.'],
+    ['Allocation and aftermarket model', 'Surveillance', 'Compare allocations with aftermarket buying in the first days. Flag funds whose aftermarket buys track their allocation, and executive allocations tied to the banking pipeline.'],
+    ['Syndicate supervision', 'Oversight', 'Syndicate supervisors review each hot deal\'s allocations. Compliance tests a sample of chats each quarter for tie-in language.'],
+  ],
+  'buyback-abuse': [
+    ['Rule 10b-18 safe harbor', 'Exchange', 'The safe harbor covers issuer buybacks that meet four conditions: one broker a day, no opening trade and none near the close, a price no higher than the independent bid or last sale, and volume up to 25% of four-week ADTV.'],
+    ['Buyback order checks', 'Pre-trade', 'Build the four conditions into the buyback algo as hard limits. Block a second broker for the same issuer on the same day.'],
+    ['Repurchase condition model', 'Surveillance', 'Test every issuer purchase against the four conditions each day. Alert on breaches near offerings, pricings or earnings.'],
+    ['Issuer instruction review', 'Oversight', 'Keep the issuer\'s written instructions on file and confirm no buybacks run in a Reg M restricted period.'],
+  ],
 };
